@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 2 — Схема формирования рекомендаций на базе коллаборативной фильтрации</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f8f9fa;
+      color: #2c2c2c;
+    }
+    .figure {
+      max-width: 820px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      align-items: center;
+    }
+    .row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .box {
+      padding: 12px 18px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      text-align: center;
+      border: 1px solid #dee2e6;
+    }
+    .box-matrix {
+      background: #e9ecef;
+      color: #495057;
+    }
+    .box-sim {
+      background: #4a6fa5;
+      color: #fff;
+      border-color: #3d5d8a;
+    }
+    .box-topn {
+      background: #5a6f7a;
+      color: #fff;
+      border-color: #4a5d68;
+    }
+    .arrow-down {
+      font-size: 16px;
+      color: #868e96;
+    }
+    .matrix-schema {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #6c757d;
+      font-family: ui-monospace, monospace;
+    }
+    .caption {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #6c757d;
+      text-align: center;
+    }
+    .note {
+      margin-top: 12px;
+      padding: 10px 14px;
+      background: #f1f3f5;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #495057;
+      border-left: 3px solid #5a6f7a;
+    }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <div class="title">Рисунок 2 — Схема формирования рекомендаций на базе коллаборативной фильтрации</div>
+    <div class="diagram">
+      <div class="box box-matrix">
+        Матрица взаимодействий «пользователь — товар»
+        <div class="matrix-schema">(просмотры, корзина, покупки)</div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="box box-sim">
+        Расчёт сходства (user-based или item-based)
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="box box-topn">
+        Топ-N рекомендаций для целевого пользователя
+      </div>
+    </div>
+    <div class="note">
+      Item-based: для каждого товара из истории пользователя находятся похожие товары → объединение и ранжирование. User-based: находятся похожие пользователи → рекомендация товаров из их истории.
+    </div>
+    <div class="caption">Источник: составлено автором</div>
+  </div>
+</body>
+</html>

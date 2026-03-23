@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Рисунок 4 — Ожидаемая доля обращений, закрываемых чат-ботом без эскалации</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      background: #f8f9fa;
+      color: #2c2c2c;
+    }
+    .figure {
+      max-width: 620px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1px solid #dee2e6;
+      border-radius: 6px;
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+    }
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #495057;
+      margin-bottom: 20px;
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+    .chart {
+      margin: 16px 0;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+      font-size: 11px;
+      color: #495057;
+    }
+    .bar-label {
+      width: 140px;
+      flex-shrink: 0;
+    }
+    .bar-track {
+      flex: 1;
+      height: 20px;
+      background: #e9ecef;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      min-width: 2px;
+    }
+    .bar-fill-1 { background: #5a6f7a; width: 65%; }
+    .bar-fill-2 { background: #4a6fa5; width: 45%; }
+    .bar-fill-3 { background: #6b7c8a; width: 35%; }
+    .bar-fill-4 { background: #5a7a8a; width: 55%; }
+    .bar-value {
+      width: 36px;
+      text-align: right;
+      font-weight: 500;
+      color: #2c2c2c;
+    }
+    .legend {
+      margin-top: 14px;
+      font-size: 10px;
+      color: #6c757d;
+      text-align: center;
+    }
+    .caption {
+      margin-top: 16px;
+      font-size: 11px;
+      color: #6c757d;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="figure">
+    <div class="title">Рисунок 4 — Ожидаемая доля обращений, закрываемых чат-ботом без эскалации (типовые сценарии)</div>
+    <div class="chart">
+      <div class="bar-row">
+        <span class="bar-label">Статус заказа</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-1"></div></div>
+        <span class="bar-value">~65%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Доставка и оплата</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-2"></div></div>
+        <span class="bar-value">~45%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Возврат и обмен</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-3"></div></div>
+        <span class="bar-value">~35%</span>
+      </div>
+      <div class="bar-row">
+        <span class="bar-label">Подбор и рекомендации</span>
+        <div class="bar-track"><div class="bar-fill bar-fill-4"></div></div>
+        <span class="bar-value">~55%</span>
+      </div>
+    </div>
+    <div class="legend">Оценка на основе типичной структуры обращений в интернет-магазинах</div>
+    <div class="caption">Источник: составлено автором</div>
+  </div>
+</body>
+</html>
