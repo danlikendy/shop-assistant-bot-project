@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Схема</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,500;0,9..40,700;1,9..40,400&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#141820;--muted:#5e6a78;--paper:#ffffff;--line:#e2e8f0;
+  --s1:#c2410c;--s2:#0d9488;--s3:#15803d;--s4:#6d28d9;--s5:#b45309;
+  --tag-bg:#f1f5f9;--risk-bg:#fff7ed;--risk-b:#fdba74;
+}
+*{box-sizing:border-box}
+body{margin:0;padding:20px 16px 28px;background:linear-gradient(180deg,#eef2f7 0%,#f8fafc 100%);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:720px;margin:0 auto;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:0;box-shadow:0 12px 40px rgba(15,23,42,.06);overflow:hidden;position:relative}
+/* верхняя полоса — единая «подпись» серии рисунков ВКР */
+.brand-bar{height:4px;background:linear-gradient(90deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5))}
+.badge{position:absolute;top:14px;right:16px;font-size:9px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#94a3b8;z-index:2}
+.inner{padding:26px 22px 24px 20px}
+.sub{font-family:'Fraunces',Georgia,serif;font-size:13px;font-weight:600;color:var(--ink);text-align:center;margin:0 0 22px;line-height:1.45}
+/* Вертикальный таймлайн: всё читается сверху вниз — без сжатия в одну строку */
+.timeline{position:relative;padding-left:0}
+.timeline::before{content:'';position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:linear-gradient(180deg,var(--s1),var(--s2),var(--s3),var(--s4),var(--s5));border-radius:2px;opacity:.35}
+.stage{display:grid;grid-template-columns:40px 1fr;gap:12px 14px;margin-bottom:18px;align-items:start}
+.stage:last-child{margin-bottom:0}
+.idx{width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#fff;flex-shrink:0;position:relative;z-index:1;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.idx.s1{background:var(--s1)}.idx.s2{background:var(--s2)}.idx.s3{background:var(--s3)}.idx.s4{background:var(--s4)}.idx.s5{background:var(--s5)}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px 12px;background:#fafbfc}
+.card h2{font-size:13px;font-weight:700;margin:0 0 6px;line-height:1.3}
+.card .lead{font-size:11.5px;line-height:1.5;color:#334155;margin:0 0 10px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.tag{font-size:10px;padding:4px 8px;border-radius:6px;background:var(--tag-bg);color:#475569;font-weight:600;border:1px solid #e2e8f0}
+.tag.asis{border-left:3px solid #64748b}
+.tag.tobe{border-left:3px solid #0d9488}
+.tag.met{border-left:3px solid #7c3aed}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-size:10px}
+@media(max-width:520px){.row2{grid-template-columns:1fr}}
+.k{font-weight:700;color:#64748b;text-transform:uppercase;letter-spacing:.04em;font-size:9px;margin-bottom:2px}
+.v{color:#1e293b;line-height:1.4}
+.risk{margin-top:8px;padding:8px 10px;background:var(--risk-bg);border:1px solid var(--risk-b);border-radius:8px;font-size:10.5px;font-weight:700;color:#9a3412;line-height:1.4}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand-bar"></div>
+<span class="badge">ВКР · CJM</span>
+<div class="inner">
+<p class="sub" style="padding-top:8px;margin-top:0">Сценарий «поиск и покупка спортивной экипировки» · канал веб-чат / мессенджер · связка AS-IS / TO-BE / метрики</p>
+
+<div class="timeline">
+
+<div class="stage">
+<div class="idx s1">1</div>
+<div class="card">
+<h2>Осознание и поиск</h2>
+<p class="lead">Выбор категории (форма, инвентарь, аксессуары), сравнение карточек, чтение описаний.</p>
+<div class="meta">
+<span class="tag">Точка контакта: витрина</span>
+<span class="tag met">Сигнал: просмотры / CTR категории</span>
+</div>
+<div class="row2">
+<div><div class="k">AS-IS</div><div class="v">Ручная навигация, риск «не тот размер»</div></div>
+<div><div class="k">TO-BE</div><div class="v">Уточнение атрибутов до чата</div></div>
+</div>
+<p class="risk">Риск: сомнение в размере и совместимости с секцией / залом</p>
+</div>
+</div>
+
+<div class="stage">
+<div class="idx s2">2</div>
+<div class="card">
+<h2>Уточнение условий</h2>
+<p class="lead">Наличие, сроки выдачи, доставка по кампусу и РФ, возврат примерки.</p>
+<div class="meta">
+<span class="tag">Точка контакта: чат</span>
+<span class="tag asis">AS-IS: ручной ответ</span>
+<span class="tag tobe">TO-BE: UC-01…03, бот</span>
+</div>
+<div class="row2">
+<div><div class="k">Метрика</div><div class="v">FRT, CIR, доля эскалаций</div></div>
+<div><div class="k">Интеграция</div><div class="v">Orders / Stock / база знаний</div></div>
+</div>
+<p class="risk">Риск: задержка ответа → уход без покупки</p>
+</div>
+</div>
+
+<div class="stage">
+<div class="idx s3">3</div>
+<div class="card">
+<h2>Сравнение альтернатив</h2>
+<p class="lead">Подбор по параметрам, блок «похожие», сравнение цены и комплектации.</p>
+<div class="meta">
+<span class="tag tobe">TO-BE: CF-выдача (UC-05)</span>
+<span class="tag met">Клик по рекомендации</span>
+</div>
+<div class="row2">
+<div><div class="k">AS-IS</div><div class="v">Перегруз вариантами без ранжирования</div></div>
+<div><div class="k">TO-BE</div><div class="v">Top-N + объяснимый fallback</div></div>
+</div>
+<p class="risk">Риск: перегруз вариантами (choice overload)</p>
+</div>
+</div>
+
+<div class="stage">
+<div class="idx s4">4</div>
+<div class="card">
+<h2>Решение и корзина</h2>
+<p class="lead">Добавление в корзину, промокоды клуба, финальное уточнение размера до оплаты.</p>
+<div class="meta">
+<span class="tag met">Событие: add_to_cart</span>
+<span class="tag">AOV, глубина корзины</span>
+</div>
+<p class="risk">Риск: отказ на шаге оплаты / неясные сроки</p>
+</div>
+</div>
+
+<div class="stage">
+<div class="idx s5">5</div>
+<div class="card">
+<h2>Оформление и постпродажа</h2>
+<p class="lead">Оплата, статус заказа, выдача, возврат; повторные покупки к сезону и мероприятиям.</p>
+<div class="meta">
+<span class="tag">UC: статус заказа</span>
+<span class="tag met">CIR / NPS</span>
+</div>
+<div class="row2">
+<div><div class="k">TO-BE</div><div class="v">Единый регламентный ответ из API + лог диалога</div></div>
+<div><div class="k">Риск контроля</div><div class="v">Ошибка формулировки при смене регламента</div></div>
+</div>
+<p class="risk">Риск: противоречие ответа и фактического статуса заказа</p>
+</div>
+</div>
+
+</div>
+
+</div>
+</div>
+</body>
+</html>

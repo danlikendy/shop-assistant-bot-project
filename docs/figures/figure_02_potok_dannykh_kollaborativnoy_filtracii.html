@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Рисунок 2 — Схема формирования рекомендаций на базе коллаборативной фильтрации</title>
+  <title>Схема</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
       padding: 24px;
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #f8f9fa;
+      font-family: 'IBM Plex Sans', system-ui, sans-serif;
+      background: linear-gradient(165deg,#eef2f7,#f8fafc);
       color: #2c2c2c;
     }
     .figure {
@@ -18,10 +19,17 @@
       margin: 0 auto;
       background: #fff;
       border: 1px solid #dee2e6;
-      border-radius: 6px;
-      padding: 28px;
-      box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+      border-radius: 8px;
+      padding: 0 28px 28px;
+      box-shadow: 0 4px 24px rgba(15,23,42,.06);
+      overflow: hidden;
+      position: relative;
     }
+    .brand-bar{height:4px;background:linear-gradient(90deg,#0f766e,#4a6fa5,#334155)}
+    .vkr-tag{position:absolute;top:12px;right:16px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8}
+    .matrix-viz{display:flex;gap:3px;justify-content:center;margin-top:8px;opacity:.85}
+    .matrix-viz span{width:8px;height:8px;border-radius:2px;background:#cbd5e1}
+    .matrix-viz span.hot{background:#4a6fa5}
     .title {
       font-size: 13px;
       font-weight: 600;
@@ -73,7 +81,7 @@
       margin-top: 8px;
       font-size: 11px;
       color: #6c757d;
-      font-family: ui-monospace, monospace;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
     }
     .caption {
       margin-top: 16px;
@@ -94,11 +102,13 @@
 </head>
 <body>
   <div class="figure">
-    <div class="title">Рисунок 2 — Схема формирования рекомендаций на базе коллаборативной фильтрации</div>
-    <div class="diagram">
+    <div class="brand-bar"></div>
+    <span class="vkr-tag">ВКР · CF-пайплайн</span>
+    <div class="diagram" style="padding-top:22px">
       <div class="box box-matrix">
         Матрица взаимодействий «пользователь — товар»
         <div class="matrix-schema">(просмотры, корзина, покупки)</div>
+        <div class="matrix-viz" title="разреженная матрица — условная схема заполнения"><span class="hot"></span><span></span><span class="hot"></span><span></span><span class="hot"></span><span></span><span></span><span class="hot"></span><span></span></div>
       </div>
       <div class="arrow-down">↓</div>
       <div class="box box-sim">
@@ -112,7 +122,6 @@
     <div class="note">
       Item-based: для каждого товара из истории пользователя находятся похожие товары → объединение и ранжирование. User-based: находятся похожие пользователи → рекомендация товаров из их истории.
     </div>
-    <div class="caption">Источник: составлено автором</div>
   </div>
 </body>
 </html>

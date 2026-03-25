@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Схема</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:'IBM Plex Sans',system-ui,sans-serif;background:#eef1f5;color:#1e293b}
+.wrap{max-width:980px;margin:0 auto;background:#fff;border:1px solid #d7dde3;border-radius:8px;padding:0;overflow:hidden;position:relative;box-shadow:0 4px 24px rgba(15,23,42,.06)}
+.brand-bar{height:4px;background:linear-gradient(90deg,#0f766e,#4a6fa5,#7c3aed,#b45309)}
+.vkr-tag{position:absolute;top:12px;right:16px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8}
+.in{padding:22px 22px 24px}
+.sub{font-size:11px;text-align:center;color:#64748b;margin:0 0 18px;line-height:1.45}
+/* Воронка: операционные → коммерческие → финансовый результат */
+.funnel{display:flex;flex-direction:column;gap:12px;align-items:center;margin-bottom:18px}
+.level{width:100%;max-width:100%;padding:12px 16px;border-radius:8px;font-size:11px;line-height:1.45;position:relative;border:1px solid #e2e8f0}
+.level.w1{max-width:100%;background:linear-gradient(90deg,#f0f9ff,#e0f2fe);border-color:#7dd3fc}
+.level.w2{max-width:92%;background:linear-gradient(90deg,#f5f3ff,#ede9fe);border-color:#c4b5fd}
+.level.w3{max-width:84%;background:linear-gradient(90deg,#ecfdf5,#d1fae5);border-color:#6ee7b7}
+.level.w4{max-width:76%;background:linear-gradient(90deg,#fffbeb,#fef3c7);border-color:#fcd34d}
+.level h3{margin:0 0 6px;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:#475569}
+.level p{margin:0;color:#334155}
+.arrow-d{text-align:center;color:#94a3b8;font-size:14px;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.level.w2,.level.w3,.level.w4{max-width:100%}}
+.b{padding:10px 12px;border:1px solid #d7dde3;border-radius:6px;background:#f7f9fb;font-size:10.5px;line-height:1.4}
+.h{font-weight:700;color:#355577;margin-bottom:4px;font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand-bar"></div>
+<span class="vkr-tag">ВКР · контур эффективности</span>
+<div class="in">
+<p class="sub" style="padding-top:8px;margin-top:0;margin-bottom:16px">Связка операционных показателей воронки с коммерческим и финансовым слоем (согласовано с формулами гл. 1–2)</p>
+
+<div class="funnel">
+<div class="level w1">
+<h3>Операционный слой</h3>
+<p>CIR, FRT, Automation Rate, Escalation Rate — наблюдаемость и качество обслуживания в диалоге.</p>
+</div>
+<div class="arrow-d">↓</div>
+<div class="level w2">
+<h3>Продуктовый и коммерческий слой</h3>
+<p>CR_chat, AOV, CTR рекомендаций, глубина корзины — поведение в канале продаж.</p>
+</div>
+<div class="arrow-d">↓</div>
+<div class="level w3">
+<h3>Экономика и удержание</h3>
+<p>LTV, CAC, Payback, Gross Margin — устойчивость модели при масштабировании трафика.</p>
+</div>
+<div class="arrow-d">↓</div>
+<div class="level w4">
+<h3>Итог периода</h3>
+<p>Net Effect, ROI, сопоставление с Cost_project и Delta Cost_support (табл. 12–14).</p>
+</div>
+</div>
+
+<div class="grid">
+<div class="b"><div class="h">Продуктовые метрики</div>CIR, FRT, Automation Rate, CR_chat, AOV — контроль гипотез MVP и сценариев.</div>
+<div class="b"><div class="h">Операционные эффекты</div>Снижение ручной нагрузки, сокращение времени ответа, рост завершённых намерений.</div>
+<div class="b"><div class="h">Коммерческие эффекты</div>Рост конверсии, среднего чека, повторных покупок к сезону.</div>
+<div class="b"><div class="h">Финансовый результат</div>Net, ROI, окупаемость; чувствительность к приросту выручки (расчётный лист 2).</div>
+</div>
+
+</div>
+</div>
+</body>
+</html>
