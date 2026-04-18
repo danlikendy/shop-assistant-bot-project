@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рисунок 15 — Финансовый контур эффективности</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:'Segoe UI',system-ui,sans-serif;background:#fff;color:#2c2c2c}
+.figure{max-width:1000px;margin:0 auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;box-shadow:0 4px 24px rgba(15,23,42,.06);overflow:hidden;position:relative}
+.figure-in{padding:22px 24px 28px}
+.brand-top{height:4px;background:linear-gradient(90deg,#1e3a5f,#4a6fa5,#15803d,#7c3aed)}
+.sub{text-align:center;font-size:11px;color:#868e96;margin-bottom:20px;line-height:1.5}
+.flow{display:grid;grid-template-columns:1fr 60px 1fr 60px 1fr;align-items:stretch;gap:4px;margin-bottom:16px}
+@media(max-width:860px){.flow{grid-template-columns:1fr;gap:8px}}
+.col{border:1px solid #e5e7eb;border-radius:10px;padding:14px;background:linear-gradient(180deg,#fff,#fafafa);display:flex;flex-direction:column;gap:8px}
+.col .title{font-size:10px;font-weight:700;color:#4a6fa5;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.col.cost{background:linear-gradient(180deg,#fff8f8,#fbeef0)}
+.col.cost .title{color:#9b1c2b}
+.col.op{background:linear-gradient(180deg,#fff,#f3f5f9)}
+.col.fin{background:linear-gradient(180deg,#f0faef,#e0efd8)}
+.col.fin .title{color:#15803d}
+.item{padding:8px 10px;border-radius:6px;background:#fff;border:1px solid #e5e7eb;font-size:11px;color:#475569;line-height:1.35;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.item b{color:#1e3a5f;font-weight:600}
+.item .val{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;color:#1e3a5f;font-weight:600;white-space:nowrap}
+.item .val.neg{color:#9b1c2b}
+.item .val.pos{color:#15803d}
+.link{display:flex;align-items:center;justify-content:center;font-size:18px;color:#adb5bd;font-weight:700}
+@media(max-width:860px){.link{display:none}}
+.totals{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+@media(max-width:860px){.totals{grid-template-columns:repeat(2,1fr)}}
+.total{border:1px solid #dee2e6;border-radius:10px;padding:12px 14px;background:linear-gradient(180deg,#fff,#fafafa);position:relative}
+.total .tag{font-size:9px;font-weight:700;color:#6c757d;letter-spacing:.1em;text-transform:uppercase}
+.total .val{font-size:20px;font-weight:700;color:#1e3a5f;margin-top:3px}
+.total .sub{font-size:10px;color:#64748b;margin-top:4px;text-align:left}
+.total .stripe{position:absolute;top:0;left:0;width:3px;height:100%;border-radius:10px 0 0 10px}
+.total.red .stripe{background:#be123c}
+.total.blue .stripe{background:#4a6fa5}
+.total.green .stripe{background:#15803d}
+.total.purple .stripe{background:#7c3aed}
+</style>
+</head>
+<body>
+<div class="figure">
+<div class="brand-top"></div>
+<span style="position:absolute;top:14px;right:16px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8">ВКР · P&amp;L year 1</span>
+<div class="figure-in">
+<div class="sub" style="padding-top:4px">Связь затрат проекта, операционных метрик и финансовых показателей. Базовый сценарий первого года при допущениях раздела 3.4.</div>
+
+<div class="flow">
+<div class="col cost">
+<div class="title">Затраты · TCO 1 год</div>
+<div class="item"><b>Разработка MVP</b><span class="val neg">260</span></div>
+<div class="item"><b>Инфраструктура</b><span class="val neg">36</span></div>
+<div class="item"><b>Платёжная интеграция</b><span class="val neg">15</span></div>
+<div class="item"><b>Сопровождение</b><span class="val neg">120</span></div>
+<div class="item"><b>Пилот и аналитика</b><span class="val neg">40</span></div>
+<div class="item"><b>Обучение и резерв</b><span class="val neg">41</span></div>
+</div>
+<div class="link">→</div>
+<div class="col op">
+<div class="title">Операционные драйверы</div>
+<div class="item"><b>Automation Rate</b><span class="val">55%</span></div>
+<div class="item"><b>FRT бот</b><span class="val">&lt; 2 c</span></div>
+<div class="item"><b>Escalation Rate</b><span class="val">&lt; 12%</span></div>
+<div class="item"><b>CR<sub>chat</sub></b><span class="val pos">+1,5 п.п.</span></div>
+<div class="item"><b>AOV</b><span class="val pos">+6%</span></div>
+<div class="item"><b>Diversity</b><span class="val">77%</span></div>
+</div>
+<div class="link">→</div>
+<div class="col fin">
+<div class="title">Финансовые эффекты · год</div>
+<div class="item"><b>Экономия поддержки</b><span class="val pos">+178</span></div>
+<div class="item"><b>Прирост выручки (CR)</b><span class="val pos">+56</span></div>
+<div class="item"><b>Прирост AOV от CF</b><span class="val pos">+10</span></div>
+<div class="item"><b>Нефинансовый эффект</b><span class="val">SLA, доверие</span></div>
+<div class="item"><b>Event-log как актив</b><span class="val">данные</span></div>
+</div>
+</div>
+
+<div class="totals">
+<div class="total red"><div class="stripe"></div><div class="tag">TCO Year 1</div><div class="val">512</div><div class="sub">356 единоразовые + 156 операционные</div></div>
+<div class="total blue"><div class="stripe"></div><div class="tag">Sum Δ Year 1</div><div class="val">244</div><div class="sub">экономия + выручка в базовом сценарии</div></div>
+<div class="total green"><div class="stripe"></div><div class="tag">Net Year 2</div><div class="val">+112</div><div class="sub">при допущениях раздела 3.4</div></div>
+<div class="total purple"><div class="stripe"></div><div class="tag">Payback</div><div class="val">≈ 42 мес</div><div class="sub">базовый · дисконтированный</div></div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

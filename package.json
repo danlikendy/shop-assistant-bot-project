@@ -1,0 +1,16 @@
+{
+  "name": "shop-assistant-bot-project",
+  "private": true,
+  "workspaces": ["api", "web", "bot"],
+  "scripts": {
+    "dev": "concurrently -n api,web,bot -c cyan,magenta,yellow \"npm run dev --workspace=api\" \"npm run dev --workspace=web\" \"npm run dev --workspace=bot\"",
+    "dev:api": "npm run dev --workspace=api",
+    "dev:web": "npm run dev --workspace=web",
+    "dev:bot": "npm run dev --workspace=bot",
+    "build": "npm run build --workspace=api && npm run build --workspace=web",
+    "install:all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}

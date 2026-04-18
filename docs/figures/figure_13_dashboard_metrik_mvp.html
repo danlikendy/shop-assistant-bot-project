@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рисунок 13 — Дашборд метрик MVP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:'Segoe UI',system-ui,sans-serif;background:#fff;color:#2c2c2c}
+.figure{max-width:1000px;margin:0 auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;box-shadow:0 4px 24px rgba(15,23,42,.06);overflow:hidden;position:relative}
+.figure-in{padding:22px 24px 28px}
+.brand-top{height:4px;background:linear-gradient(90deg,#1e3a5f,#4a6fa5,#15803d,#7c3aed)}
+.sub{text-align:center;font-size:11px;color:#868e96;margin-bottom:20px;line-height:1.5}
+.group{margin-bottom:16px}
+.group-title{font-size:10px;font-weight:700;letter-spacing:.1em;color:#6c757d;text-transform:uppercase;margin-bottom:8px;padding-left:2px}
+.kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:860px){.kpi-row{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid #dee2e6;border-radius:10px;padding:12px 14px;background:linear-gradient(180deg,#fff,#fafafa);position:relative;overflow:hidden}
+.kpi .tag{font-size:9px;font-weight:700;color:#4a6fa5;letter-spacing:.08em;text-transform:uppercase}
+.kpi .val{font-size:22px;font-weight:700;color:#1e3a5f;margin-top:4px;line-height:1;display:flex;align-items:baseline;gap:6px}
+.kpi .val small{font-size:11px;color:#64748b;font-weight:500}
+.kpi .trend{font-size:10px;color:#15803d;font-weight:600;margin-top:6px}
+.kpi .trend.warn{color:#b45309}
+.kpi .note{font-size:10px;color:#6c757d;margin-top:8px;line-height:1.4}
+.kpi .stripe{position:absolute;top:0;left:0;width:3px;height:100%;background:#4a6fa5}
+.kpi.ok .stripe{background:#15803d}
+.kpi.warn .stripe{background:#d97706}
+.kpi.purple .stripe{background:#7c3aed}
+.sources{margin-top:16px;padding:12px 14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;font-size:11px;color:#475569;line-height:1.55}
+.sources b{color:#1e3a5f}
+.sources .row{display:grid;grid-template-columns:180px 1fr;gap:10px;padding:4px 0;border-bottom:1px dashed #e2e8f0}
+.sources .row:last-child{border-bottom:0}
+.sources .row .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#64748b}
+.bar{height:6px;background:#e2e8f0;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar > span{display:block;height:100%;background:linear-gradient(90deg,#4a6fa5,#15803d);border-radius:3px}
+</style>
+</head>
+<body>
+<div class="figure">
+<div class="brand-top"></div>
+<span style="position:absolute;top:14px;right:16px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8">ВКР · Observability</span>
+<div class="figure-in">
+<div class="sub" style="padding-top:4px">Агрегат операционных, продуктовых и рекомендательных метрик MVP с указанием источников событий и готовности инструментирования.</div>
+
+<div class="group">
+<div class="group-title">Операционные метрики (цепочка 1 главы)</div>
+<div class="kpi-row">
+<div class="kpi ok"><div class="stripe"></div><div class="tag">FRT · бот</div><div class="val">&lt;2<small>с · p95</small></div><div class="trend">↓ относительно почты (ч–сутки)</div><div class="note">Источник: таймер Telegraf ctx.update.message.date</div></div>
+<div class="kpi"><div class="stripe"></div><div class="tag">Resolution rate</div><div class="val">55<small>% · цель</small></div><div class="bar"><span style="width:55%"></span></div><div class="note">Доля обращений, закрытых без оператора</div></div>
+<div class="kpi warn"><div class="stripe"></div><div class="tag">Escalation rate</div><div class="val">&lt;12<small>% · цель</small></div><div class="trend warn">Fallback-ветка /support</div><div class="note">Счётчик срабатываний в bot.on("text")</div></div>
+<div class="kpi"><div class="stripe"></div><div class="tag">CIR · гл. 2</div><div class="val">≥70<small>% · цель</small></div><div class="bar"><span style="width:70%;background:linear-gradient(90deg,#4a6fa5,#7c3aed)"></span></div><div class="note">Финальный callback сценария</div></div>
+</div>
+</div>
+
+<div class="group">
+<div class="group-title">Продуктовые метрики витрины и CF</div>
+<div class="kpi-row">
+<div class="kpi purple"><div class="stripe"></div><div class="tag">CR_chat</div><div class="val">4,5<small>% · +1,5 п.п.</small></div><div class="trend">Прирост конверсии чат→заказ</div><div class="note">UTM + ssk-cart-v2 + orders</div></div>
+<div class="kpi purple"><div class="stripe"></div><div class="tag">AOV</div><div class="val">3 100<small>₽</small></div><div class="trend">+6% за счёт CF</div><div class="note">orders.totalRub / N_orders</div></div>
+<div class="kpi ok"><div class="stripe"></div><div class="tag">CTR «Похожие»</div><div class="val">–<small>план пилота</small></div><div class="note">product-view с контекстом similar</div></div>
+<div class="kpi"><div class="stripe"></div><div class="tag">add_to_cart из CF</div><div class="val">–<small>план пилота</small></div><div class="note">Атрибуция по контексту показа</div></div>
+</div>
+</div>
+
+<div class="group">
+<div class="group-title">Качество ранжирования (формулы 7–9 главы 1)</div>
+<div class="kpi-row">
+<div class="kpi"><div class="stripe"></div><div class="tag">Precision@5</div><div class="val">offline<small>разметка</small></div><div class="note">Требует ~300 размеченных пар</div></div>
+<div class="kpi"><div class="stripe"></div><div class="tag">Recall@10</div><div class="val">offline<small>разметка</small></div><div class="note">Сверка с реальными покупками</div></div>
+<div class="kpi"><div class="stripe"></div><div class="tag">NDCG@10</div><div class="val">offline<small>разметка</small></div><div class="note">Оценка релевантности 0–3</div></div>
+<div class="kpi ok"><div class="stripe"></div><div class="tag">Diversity</div><div class="val">77<small>% · демо</small></div><div class="trend">3 корзины интереса, 50 просмотров</div><div class="note">Доля уникальных SKU в выдаче</div></div>
+</div>
+</div>
+
+<div class="sources">
+<b>Готовность инструментирования (MVP → пилот):</b>
+<div class="row"><span class="mono">bot/src/index.ts</span><span>таймеры FRT, счётчики эскалаций, маркировка «сценарий завершён» для CIR</span></div>
+<div class="row"><span class="mono">api/src/index.ts</span><span>app.use(rate-limit), POST /events/product-view, лог запросов</span></div>
+<div class="row"><span class="mono">api/src/store.ts</span><span>viewCounts, sessionRecent, getSimilar с тремя уровнями fallback</span></div>
+<div class="row"><span class="mono">web · sessionStorage</span><span>sessionId для продукт-view, UTM для CR_chat</span></div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

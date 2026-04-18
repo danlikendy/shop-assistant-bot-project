@@ -1,1 +1,20 @@
+# System
 .DS_Store
+Thumbs.db
+
+# Environment (secrets — never commit)
+.env
+.env.local
+.env.*.local
+
+# Dependencies
+node_modules/
+web/node_modules/
+
+# Build output
+api/dist/
+bot/dist/
+web/dist/
+
+# Vite cache
+web/.vite/

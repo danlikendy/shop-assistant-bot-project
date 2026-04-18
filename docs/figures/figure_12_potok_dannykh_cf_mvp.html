@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рисунок 12 — Поток данных CF в MVP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:'Segoe UI',system-ui,sans-serif;background:#fff;color:#2c2c2c}
+.figure{max-width:1000px;margin:0 auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;box-shadow:0 4px 24px rgba(15,23,42,.06);overflow:hidden;position:relative}
+.figure-in{padding:22px 24px 28px}
+.brand-top{height:4px;background:linear-gradient(90deg,#1e3a5f,#4a6fa5,#15803d,#7c3aed)}
+.sub{text-align:center;font-size:11px;color:#868e96;margin-bottom:20px;line-height:1.5}
+.stage{border:1px solid #dee2e6;border-radius:10px;padding:14px 16px;background:#fafafa;position:relative;margin-bottom:10px}
+.stage .n{position:absolute;top:-10px;left:14px;background:#4a6fa5;color:#fff;font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;letter-spacing:.06em}
+.stage .label{font-size:12px;font-weight:600;color:#1e3a5f;margin-bottom:10px;padding-left:2px}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:860px){.row{grid-template-columns:1fr}}
+.card{padding:10px 12px;border-radius:8px;background:#fff;border:1px solid #e5e7eb;font-size:11px;color:#475569;line-height:1.4}
+.card b{color:#1e3a5f;font-weight:600;display:block;font-size:11px;margin-bottom:4px}
+.card .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#64748b;display:block;margin-top:4px}
+.arrow{text-align:center;color:#adb5bd;margin:4px 0;font-size:15px;font-weight:600}
+.formula{background:linear-gradient(180deg,#f0f5fb,#e7eef5);border:1px solid #c5d4e3;border-radius:8px;padding:12px 16px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:#1e3a5f;text-align:center;margin:10px 0}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.pill{font-size:10px;padding:3px 8px;border-radius:20px;background:#e8f5ee;color:#1e5c38;border:1px solid #b8dcc8}
+.pill.warn{background:#fef7e7;color:#6b5a1b;border-color:#eadfb8}
+.pill.dark{background:#4a6fa5;color:#fff;border-color:#3d5d8a}
+</style>
+</head>
+<body>
+<div class="figure">
+<div class="brand-top"></div>
+<span style="position:absolute;top:14px;right:16px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8">ВКР · CF pipeline</span>
+<div class="figure-in">
+<div class="sub" style="padding-top:4px">Сбор неявных сигналов → формирование матрицы взаимодействий → item-based ранжирование с fallback → выдача в диалог и на витрину.</div>
+
+<div class="stage">
+<span class="n">1</span>
+<div class="label">Источники сигналов (неявная обратная связь)</div>
+<div class="row">
+<div class="card"><b>Просмотр карточки</b>POST /api/events/product-view<span class="mono">{sessionId, productId}</span></div>
+<div class="card"><b>Добавление в корзину</b>web localStorage (ssk-cart-v2)<span class="mono">{productId, sku, qty, size}</span></div>
+<div class="card"><b>Оформление заказа</b>orders (OMS)<span class="mono">{items[], totalRub}</span></div>
+</div>
+<div class="pills"><span class="pill dark">w_v = 1</span><span class="pill">w_c = 3 (на пилоте)</span><span class="pill warn">w_b = 10 (на пилоте)</span></div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="stage">
+<span class="n">2</span>
+<div class="label">Агрегация: матрица R[u,i]</div>
+<div class="formula">r_ui = w_v · n_view + w_c · n_cart + w_b · n_buy</div>
+<div class="row">
+<div class="card"><b>viewCounts</b>Map&lt;productId, count&gt;<span class="mono">глобальный счётчик</span></div>
+<div class="card"><b>sessionRecent</b>Map&lt;sessionId, productId[12]&gt;<span class="mono">последние просмотры</span></div>
+<div class="card"><b>relatedIds</b>ручной «посев» на холодный старт<span class="mono">Product.relatedIds: string[]</span></div>
+</div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="stage">
+<span class="n">3</span>
+<div class="label">Item-based ранжирование с бизнес-правилами</div>
+<div class="formula">score(u,j) = Σ<sub>k∈I<sub>u</sub></sub> sim(j,k) · r<sub>uk</sub>&nbsp;&nbsp;·&nbsp;&nbsp;политика каталога</div>
+<div class="row">
+<div class="card"><b>Шаг А</b>Приоритет relatedIds<span class="mono">ручное сходство</span></div>
+<div class="card"><b>Шаг Б</b>Внутри категории, сорт по viewCounts<span class="mono">прокси популярности</span></div>
+<div class="card"><b>Шаг В</b>Глобальный fallback<span class="mono">страховка от пустой выдачи</span></div>
+</div>
+<div class="pills" style="margin-top:10px">
+<span class="pill">Остаток &gt; 0</span>
+<span class="pill">Бейджи NEW/HIT/SALE</span>
+<span class="pill warn">LIMITED · остаток &lt; 5 → вниз</span>
+</div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="stage">
+<span class="n">4</span>
+<div class="label">Выдача в клиентах</div>
+<div class="row">
+<div class="card"><b>Telegram-бот</b>команды /popular, /new<br>Top-5 с маркерами причины<span class="mono">&#9679; HIT · &#9675; NEW · &darr; SALE</span></div>
+<div class="card"><b>Витрина: карточка товара</b>блок «С этим товаром покупают»<span class="mono">GET /catalog/products/:slug/similar</span></div>
+<div class="card"><b>Витрина: главная</b>агрегированный /storefront/home<span class="mono">popular + newArrivals + onSale</span></div>
+</div>
+</div>
+
+</div>
+</div>
+</body>
+</html>

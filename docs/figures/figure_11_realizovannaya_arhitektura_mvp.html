@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Рисунок 11 — Реализованная архитектура MVP</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:24px;font-family:'Segoe UI',system-ui,sans-serif;background:#fff;color:#2c2c2c}
+.figure{max-width:1000px;margin:0 auto;background:#fff;border:1px solid #dee2e6;border-radius:8px;padding:0;box-shadow:0 4px 24px rgba(15,23,42,.06);overflow:hidden;position:relative}
+.figure-in{padding:22px 24px 28px}
+.brand-top{height:4px;background:linear-gradient(90deg,#1e3a5f,#4a6fa5,#15803d,#7c3aed)}
+.sub{text-align:center;font-size:11px;color:#868e96;margin-bottom:20px;line-height:1.5}
+.box{border:1px solid #dee2e6;border-radius:8px;padding:14px 14px 12px;margin-bottom:10px;background:#fafafa}
+.box.accent{border-color:#ced4da;background:linear-gradient(180deg,#f8fafc 0%,#f1f3f5 100%)}
+.label{font-size:10px;font-weight:700;color:#4a6fa5;text-transform:uppercase;letter-spacing:.07em;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.label .tech{font-size:9px;color:#94a3b8;font-weight:600}
+.layer{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.node{padding:10px 12px;border-radius:6px;border:1px solid #dee2e6;background:#fff;font-size:11px;text-align:center;min-width:120px;color:#495057;line-height:1.35}
+.node .mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10px;color:#64748b;margin-top:3px;display:block}
+.node.core{background:#4a6fa5;color:#fff;border-color:#3d5d8a;font-weight:500}
+.node.core .mono{color:#cfd9e8}
+.node.sec{background:#e7eef5;border-color:#c5d4e3;color:#355577}
+.node.ok{background:#e8f5ee;border-color:#b8dcc8;color:#1e5c38}
+.node.warn{background:#fef7e7;border-color:#eadfb8;color:#6b5a1b}
+.arrow{text-align:center;color:#adb5bd;margin:6px 0;font-size:15px;font-weight:600}
+.note{font-size:10px;color:#6c757d;margin-top:10px;line-height:1.5;text-align:center}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+@media(max-width:860px){.grid3{grid-template-columns:1fr}}
+.legend{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:14px;padding-top:12px;border-top:1px solid #e9ecef;font-size:10px;color:#6c757d}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sq{width:10px;height:10px;border-radius:2px;border:1px solid #ced4da}
+.sq.core{background:#4a6fa5;border-color:#3d5d8a}
+.sq.ok{background:#c8ebd4;border-color:#8fc9a3}
+.sq.warn{background:#f4e8c5;border-color:#d9c48a}
+</style>
+</head>
+<body>
+<div class="figure">
+<div class="brand-top"></div>
+<span style="position:absolute;top:14px;right:16px;font-size:9px;font-weight:700;letter-spacing:.1em;color:#94a3b8">ВКР · Реализация C4 L2</span>
+<div class="figure-in">
+<div class="sub" style="margin-bottom:18px;padding-top:4px">Реализованные контейнеры MVP и их контракты. Соответствие рисунку 8: каждый логический блок TO-BE представлен отдельно запускаемым процессом с явным HTTP/JSON или Telegram Bot API контрактом.</div>
+
+<div class="box">
+<div class="label"><span>1. Клиенты и каналы</span><span class="tech">React 19 · Telegraf 4</span></div>
+<div class="grid3">
+<div class="node">Веб-витрина<span class="mono">/catalog, /cart</span></div>
+<div class="node">Telegram-бот<span class="mono">/menu, /popular</span></div>
+<div class="node">Оператор<span class="mono">handoff через /support</span></div>
+</div>
+<div class="note">Клиенты используют общий TypeScript-контракт типов; сессии — sessionStorage и context Telegram.</div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="box accent">
+<div class="label"><span>2. Диалоговая платформа</span><span class="tech">Telegraf router · TS</span></div>
+<div class="grid3">
+<div class="node core">Классификатор текста<span class="mono">regex intent-router</span></div>
+<div class="node core">Оркестратор сценариев<span class="mono">UC-01 … UC-06</span></div>
+<div class="node core">Inline-клавиатура<span class="mono">callback_data</span></div>
+</div>
+<div class="note">Каскад: номер заказа → артикул → база знаний → поиск → эскалация.</div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="box">
+<div class="label"><span>3. API (интеграционный слой)</span><span class="tech">Express 4 · 18 маршрутов</span></div>
+<div class="grid3">
+<div class="node sec">Каталог и категории<span class="mono">/catalog/*</span></div>
+<div class="node sec">Заказы (OMS)<span class="mono">/orders/:num</span></div>
+<div class="node sec">Остатки<span class="mono">/stock/:sku</span></div>
+<div class="node sec">База знаний<span class="mono">/knowledge/snippet</span></div>
+<div class="node sec">Витрина home<span class="mono">/storefront/home</span></div>
+<div class="node sec">Конфигурация<span class="mono">/config/public</span></div>
+</div>
+<div class="note">Rate-limit 300 req/min на IP, CORS-политика, JSON-контракты из единого types.ts.</div>
+</div>
+<div class="arrow">▼</div>
+
+<div class="grid3">
+<div class="box" style="margin-bottom:0">
+<div class="label"><span>4a. CF-контур</span><span class="tech">item-based</span></div>
+<div class="layer">
+<div class="node ok">getSimilar<span class="mono">relatedIds + counts</span></div>
+<div class="node ok">getPopular<span class="mono">view × 5 + reviews</span></div>
+</div>
+</div>
+<div class="box" style="margin-bottom:0">
+<div class="label"><span>4b. События</span><span class="tech">append-only</span></div>
+<div class="layer">
+<div class="node warn">/events/product-view</div>
+<div class="node warn">viewCounts · sessionRecent</div>
+</div>
+</div>
+<div class="box" style="margin-bottom:0">
+<div class="label"><span>4c. Хранилище</span><span class="tech">in-memory → Postgres</span></div>
+<div class="layer">
+<div class="node">26 SKU · 5 категорий</div>
+<div class="node">4 заказа · 6 статей</div>
+</div>
+</div>
+</div>
+
+<div class="legend">
+<span><span class="sq core"></span> Диалоговый контур MVP</span>
+<span><span class="sq ok"></span> Рекомендательный контур</span>
+<span><span class="sq warn"></span> Событийная аналитика</span>
+</div>
+</div>
+</div>
+</body>
+</html>
