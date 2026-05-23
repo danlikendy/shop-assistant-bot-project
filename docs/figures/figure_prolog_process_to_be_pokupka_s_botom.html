@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Процесс покупки С чат-ботом (TO-BE)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f4f6f9; display: flex; flex-direction: column; align-items: center; padding: 32px 16px; }
+  h2 { font-size: 15px; font-weight: 600; color: #1a2233; margin-bottom: 6px; text-align: center; }
+  .subtitle { font-size: 12px; color: #6b7280; margin-bottom: 28px; text-align: center; }
+  .diagram { width: 960px; background: #fff; border-radius: 12px; box-shadow: 0 2px 16px rgba(0,0,0,.08); padding: 32px 28px 40px; }
+
+  .lanes { display: grid; grid-template-columns: 118px 1fr; gap: 0; margin-bottom: 4px; }
+  .lane-label { display: flex; align-items: center; justify-content: center; writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #fff; border-radius: 6px 0 0 6px; padding: 10px 6px; }
+  .lane-label.buyer    { background: #4a90d9; }
+  .lane-label.bot      { background: #7c3aed; }
+  .lane-label.api      { background: #0891b2; }
+  .lane-label.operator { background: #e06c42; }
+  .lane-body { border-left: 2px solid #e5e7eb; padding: 12px 14px; }
+
+  .row { display: flex; align-items: center; gap: 0; min-height: 58px; }
+
+  .node { display: flex; flex-direction: column; align-items: center; gap: 3px; min-width: 96px; }
+  .shape { display: flex; align-items: center; justify-content: center; font-size: 10.5px; font-weight: 600; color: #1a2233; text-align: center; padding: 6px 8px; }
+
+  .start { width: 28px; height: 28px; border-radius: 50%; background: #22c55e; border: 3px solid #16a34a; }
+  .end-ok { width: 28px; height: 28px; border-radius: 50%; background: #22c55e; border: 3px solid #16a34a; }
+  .end-esc { width: 28px; height: 28px; border-radius: 50%; background: #f59e0b; border: 3px solid #d97706; }
+  .task  { width: 106px; height: 40px; border-radius: 6px; line-height: 1.2; }
+  .t-blue   { background: #dbeafe; border: 1.5px solid #93c5fd; }
+  .t-purple { background: #ede9fe; border: 1.5px solid #c4b5fd; }
+  .t-cyan   { background: #cffafe; border: 1.5px solid #67e8f9; }
+  .t-orange { background: #ffedd5; border: 1.5px solid #fdba74; }
+  .t-green  { background: #dcfce7; border: 1.5px solid #86efac; }
+
+  .gw { width: 34px; height: 34px; background: #fef3c7; border: 2px solid #f59e0b; transform: rotate(45deg); }
+  .gw-lbl { font-size: 10px; color: #92400e; text-align: center; max-width: 80px; }
+
+  .label { font-size: 10px; color: #374151; text-align: center; max-width: 106px; }
+  .time { display: inline-block; font-size: 9px; font-weight: 700; border-radius: 10px; padding: 1px 7px; margin-top: 2px; }
+  .t-fast { background: #dcfce7; color: #166534; }
+  .t-med  { background: #fef3c7; color: #92400e; }
+  .t-slow { background: #fee2e2; color: #991b1b; }
+
+  svg.arr { overflow: visible; }
+
+  .note { background: #f0fdf4; border: 1px solid #86efac; border-radius: 6px; padding: 10px 14px; font-size: 11px; color: #14532d; margin-top: 20px; }
+  .note b { font-weight: 700; }
+  .note .diff { color: #7c3aed; font-weight: 700; }
+
+  .cf-badge { display:inline-block; background:#ede9fe; color:#5b21b6; font-size:9px; font-weight:700; border-radius:4px; padding:1px 5px; margin-top:2px; }
+</style>
+</head>
+<body>
+
+<h2>Приложение Б — Рисунок Б.2 — Процесс покупки товара в интернет-магазине ССК с чат-ботом (TO-BE)</h2>
+<div class="subtitle">Источник: составлено автором по результатам проектирования TO-BE и реализации MVP</div>
+
+<div class="diagram">
+
+  <!-- LANE: ПОКУПАТЕЛЬ -->
+  <div class="lanes">
+    <div class="lane-label buyer">Покупатель</div>
+    <div class="lane-body">
+      <div class="row">
+
+        <div class="node">
+          <div class="shape start"></div>
+          <div class="label">Старт</div>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-blue">Открывает сайт / Telegram-бот</div>
+          <span class="time t-fast">0 мин</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-blue">Просматривает каталог / задаёт вопрос боту</div>
+          <span class="time t-fast">3–8 мин</span>
+          <span class="cf-badge">CF-рекомендации</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div style="position:relative;">
+            <div class="shape gw"></div>
+          </div>
+          <div class="gw-lbl">Нужна доп. информация?</div>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-blue">Добавляет товар в корзину</div>
+          <span class="time t-fast">1–2 мин</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-blue">Оформляет заказ</div>
+          <span class="time t-fast">1–3 мин</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape end-ok"></div>
+          <div class="label">Конец (заказ)</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- LANE: ЧАТ-БОТ -->
+  <div class="lanes">
+    <div class="lane-label bot">Чат-бот</div>
+    <div class="lane-body">
+      <div class="row">
+
+        <div class="node">
+          <div class="shape task t-purple">Принимает запрос, классифицирует намерение (NLU)</div>
+          <span class="time t-fast">&lt; 1 сек</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div style="position:relative;">
+            <div class="shape gw"></div>
+          </div>
+          <div class="gw-lbl">UC-01–06 покрывает намерение?</div>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-purple">Запрашивает API (заказ / остаток / каталог / FAQ)</div>
+          <span class="time t-fast">&lt; 2 сек</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-purple">Формирует ответ + рекомендации (CF Top-N)</div>
+          <span class="time t-fast">&lt; 3 сек</span>
+          <span class="cf-badge">item-based CF</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-purple">Логирует событие (intent, sessionId, CTR)</div>
+          <span class="time t-fast">&lt; 1 сек</span>
+        </div>
+
+        <div style="flex:1;"></div>
+
+        <!-- эскалация -->
+        <div class="node" style="border-left:2px dashed #e06c42; padding-left:10px;">
+          <div class="shape task t-orange">UC-04: Эскалация — передаёт транскрипт оператору</div>
+          <span class="time t-med">авто</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape end-esc"></div>
+          <div class="label">Конец (к оператору)</div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- LANE: API / BACKEND -->
+  <div class="lanes">
+    <div class="lane-label api">API / Backend</div>
+    <div class="lane-body">
+      <div class="row">
+
+        <div class="node">
+          <div class="shape task t-cyan">GET /orders/:id — статус из OMS</div>
+          <span class="time t-fast">&lt; 50 мс</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-cyan">GET /stock/:sku — остаток по артикулу</div>
+          <span class="time t-fast">&lt; 50 мс</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-cyan">GET /catalog — каталог + фильтры</div>
+          <span class="time t-fast">&lt; 50 мс</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-cyan">GET /similar — CF Top-N (getSimilar)</div>
+          <span class="time t-fast">&lt; 50 мс</span>
+          <span class="cf-badge">CF Module</span>
+        </div>
+
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+
+        <div class="node">
+          <div class="shape task t-cyan">POST /events/product-view — event-log</div>
+          <span class="time t-fast">&lt; 10 мс</span>
+        </div>
+
+        <div style="flex:1;"></div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- LANE: ОПЕРАТОР (только эскалация) -->
+  <div class="lanes">
+    <div class="lane-label operator">Оператор</div>
+    <div class="lane-body">
+      <div class="row">
+        <div style="flex:1; font-size:11px; color:#9ca3af; font-style:italic; padding-left:8px;">
+          — обслуживает только эскалированные кейсы (&lt; 10% потока); получает транскрипт и intent от бота
+        </div>
+        <div class="node">
+          <div class="shape task t-orange">Обрабатывает нестандартный кейс с контекстом</div>
+          <span class="time t-med">15–30 мин</span>
+        </div>
+        <svg class="arr" width="36" height="24"><line x1="0" y1="12" x2="28" y2="12" stroke="#9ca3af" stroke-width="2"/><polygon points="28,7 36,12 28,17" fill="#9ca3af"/></svg>
+        <div class="node">
+          <div class="shape task t-green">Закрывает тикет, передаёт ответ покупателю</div>
+          <span class="time t-med">1–5 мин</span>
+        </div>
+        <div style="flex:1;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- РЕЗУЛЬТАТЫ -->
+  <div class="note">
+    <b>Ключевые улучшения TO-BE vs AS-IS:</b><br>
+    <span class="diff">FRT снижается с 1–24 ч до &lt; 3 секунд</span> для типовых намерений (UC-01 — UC-06, &gt; 55% потока).
+    Оператор подключается только к эскалированным кейсам — освобождается &gt; 60% рабочего времени.
+    CF-рекомендации встроены в диалог и карточку товара — прирост глубины корзины (AOV +6%).
+    Единый event-log обеспечивает расчёт метрик: Automation Rate, CIR, CR_chat, CTR рекомендаций.
+  </div>
+
+  <div style="margin-top:16px; text-align:right; font-size:10px; color:#9ca3af;">
+    Условные обозначения: &nbsp;
+    <span style="display:inline-block;width:14px;height:14px;background:#22c55e;border-radius:50%;vertical-align:middle;"></span> нач./конец (ок) &nbsp;
+    <span style="display:inline-block;width:14px;height:14px;background:#f59e0b;border-radius:50%;vertical-align:middle;"></span> конец (эскалация) &nbsp;
+    <span style="display:inline-block;width:22px;height:14px;background:#dbeafe;border:1.5px solid #93c5fd;border-radius:3px;vertical-align:middle;"></span> покупатель &nbsp;
+    <span style="display:inline-block;width:22px;height:14px;background:#ede9fe;border:1.5px solid #c4b5fd;border-radius:3px;vertical-align:middle;"></span> чат-бот &nbsp;
+    <span style="display:inline-block;width:22px;height:14px;background:#cffafe;border:1.5px solid #67e8f9;border-radius:3px;vertical-align:middle;"></span> API &nbsp;
+    <span style="display:inline-block;width:14px;height:14px;background:#fef3c7;border:2px solid #f59e0b;transform:rotate(45deg);vertical-align:middle;"></span> шлюз &nbsp;
+    <span style="display:inline-block;width:22px;height:10px;border-top:2px dashed #e06c42;vertical-align:middle;"></span> ветка эскалации
+  </div>
+
+</div>
+
+</body>
+</html>
