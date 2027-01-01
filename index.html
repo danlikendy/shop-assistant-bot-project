@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How do repeated requests affect a cart? · Artem Tsygantsov</title><meta name="description" content="An npm workspace combines a storefront, a backend API and a bot. This example explores a retry after a lost acknowledgement."><meta name="color-scheme" content="light">
+<title>What survives a cart reload? · Shop assistant</title><meta name="description" content="The storefront reads saved items before every cart update. One malformed quantity can change the subtotal, so the reader checks each record separately.">
 <style>
 :root{color-scheme:only light;background:#fff;color:#161616;--rule:#e2e2e2;--muted:#575757}
 *{box-sizing:border-box}
@@ -19,51 +19,96 @@ h1{font-size:clamp(2.375rem,7vw,4.0625rem);font-weight:400;line-height:1.09;lett
 h2{font:400 clamp(1.6rem,4.4vw,2.0625rem)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.03em;text-wrap:balance;margin:40px 0 14px}
 p{margin:0 0 14px}
 header p{font-size:1.15em;line-height:1.5;color:#424242}
-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-block:1px solid var(--rule);padding:18px 0;margin:24px 0}
-dt,small{font-size:.8rem;line-height:1.55;color:var(--muted)}
-dd{font-size:clamp(1.35rem,3.5vw,1.85rem);letter-spacing:-.025em;font-weight:400;margin:3px 0 0}
-dd,b,output{font-variant-numeric:tabular-nums}
-form{margin:18px 0 10px;padding:22px 24px;border:1px solid #d8d8d8;border-radius:8px}
-label{display:grid;grid-template-columns:1fr auto;gap:4px 16px;font-size:.875rem;font-weight:500;margin-bottom:12px}
-b{font-weight:600}
-input,progress{grid-column:1/-1;min-width:0;width:100%;margin:0;accent-color:#161616}
-input{height:28px;cursor:pointer}
-progress{height:10px}
-button{font:500 .8125rem system-ui,sans-serif;padding:10px 16px;background:#fff;color:#161616;border:1px solid #aaa;border-radius:5px;cursor:pointer}
-button:hover{background:#f5f5f5;border-color:#161616}
-output{display:block;border-top:1px solid var(--rule);padding:16px 0;font-size:1.06rem;font-weight:600}
-summary{cursor:pointer}code{font-size:.85em}
-footer{border-top:1px solid var(--rule);padding:12px 14px 32px}
-footer span{margin-left:auto;color:var(--muted);font-weight:400;padding:10px}
-@media(max-width:600px){
-main{padding:36px 18px 24px}body{font-size:17px}
-dl{display:block;padding:10px 0}dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:4px 0}dd{font-size:1.05rem;margin:0;text-align:right}
-form{padding:16px}input{height:36px}footer{padding-inline:8px}footer span{margin:0;width:100%}
-}
+
+form{border-block:1px solid #bbb;padding:20px 0;margin:20px 0}
+label{display:block;font-size:.88rem;margin:8px 0}
+textarea,input{background:#fafafa;color:#151515;width:100%;padding:12px;border:1px solid #aaa;border-radius:4px;font:16px/1.5 monospace;resize:vertical}
+button{font-size:.9rem;border:1px solid #999;border-radius:5px;background:white;color:#161616;padding:11px 15px;margin:12px 6px 8px 0;cursor:pointer}
+button:hover{background:#eee}
+button:first-of-type{background:#171717;color:white}
+output{display:block;font-size:.94rem;margin-top:10px;font-variant-numeric:tabular-nums}
+output div{display:grid;grid-template-columns:2fr 3fr;gap:14px;border-top:1px solid #ddd;padding:9px 0}
+footer{border-top:1px solid #ddd;padding:10px 14px 30px}
+footer a{text-decoration:underline}
+@media(max-width:560px){main{padding:34px 18px}body{font-size:17px}output div{grid-template-columns:1fr;gap:2px}}
 </style></head><body>
-<main id="study"><header><small>Engineering notes · Shop assistant</small><h1>How do repeated requests affect a cart?</h1><p>An npm workspace combines a storefront, a backend API and a bot. This example explores a retry after a lost acknowledgement.</p></header><h2>Working assumptions</h2><p>A repeated checkout request should reuse the same operation identifier. Compare the result of applying every retry with applying one operation per identifier.</p><h2>Try a scenario</h2><form id="lab"><div id="inputs"></div><output aria-live="polite" id="result"></output><button type="reset">Reset inputs</button></form>
-<small>All calculations run in your browser. Inputs stay on this device.</small>
-<h2>Scope</h2><p>This is a self-contained illustration using invented values. It does not measure production performance or run the application backend.</p></main><footer><a href="https://danlikendy.github.io/danlikendy/">All studies</a><a href="https://github.com/danlikendy/shop-assistant-bot-project#readme">Project README</a><a href="https://github.com/danlikendy/shop-assistant-bot-project/blob/gh-pages/index.html">Page source</a><span>© 2026 Artem Tsygantsov</span></footer>
-<script>
-const fields=[["Items per basket",1,20,9],["Unique orders",1,20,5],["Extra attempts per order",1,20,2]];
-const form=document.querySelector('#lab');
-const inputs=fields.map(([name,min,max,value,step=1])=>{
-  const label=document.createElement('label'), input=document.createElement('input'), number=document.createElement('b');
-  Object.assign(input,{type:'range',min,max,step,defaultValue:value});
-  input.setAttribute('aria-label',name);
-  label.append(name,number,input);
-  document.querySelector('#inputs').append(label);
-  return input;
-});
-function render(){
-  const values=inputs.map(input=>{
-    input.previousElementSibling.textContent=input.value;
-    return Number(input.value);
-  });
-  document.querySelector('#result').textContent=calculate(values);
+<main><header><small>Shop assistant</small><h1>What survives a cart reload?</h1><p>The storefront reads saved items before every cart update. One malformed quantity can change the subtotal, so the reader checks each record separately.</p></header>
+<h2>Inspect a saved cart</h2><p>Each row represents a saved item. Enter SKU, size, unit price in rubles and quantity. Use JSON numbers for the last two fields. The example supplies the remaining text fields and uses isolated memory.</p>
+<form><label for="raw">Saved rows</label><textarea id="raw" maxlength="3000" rows="4" spellcheck="false">TEE, M, 900, 2
+TEE, L, 900, 0
+CAP, S, 450, 1.5
+BAG, M, 700, 1</textarea>
+
+<button type="button">Duplicate sizes</button><button type="reset">Reset example</button>
+<output aria-live="polite"></output><noscript>Enable JavaScript to run this example.</noscript></form>
+<h2>Why two rows disappear</h2><p>Zero and fractional quantities fail the positive safe integer check. Two shirts and one bag survive, worth 2,500 rubles. A quoted quantity such as "2" also fails because it is text.</p>
+<h2>What this example covers</h2><p>Loading preserves duplicate rows. Adding an item through the storefront instead looks up the first matching SKU and size. These checks cannot establish the correct selling price. A checkout service must verify it separately.</p>
+<p><a href="https://github.com/danlikendy/shop-assistant-bot-project/blob/37c877fb65b9afd6d72f26d13c6bfe424198f47b/web/src/cart.ts">Read the implementation in cart.ts</a></p></main>
+<footer><a href="https://github.com/danlikendy/shop-assistant-bot-project">Repository</a><a href="https://github.com/danlikendy/shop-assistant-bot-project/blob/main/README.md">Setup guide</a></footer>
+<script type="module">
+let saved
+const localStorage={getItem:()=>saved}
+const KEY = "ssk-cart-v2";
+function isCartItem(item) {
+    if (!item || typeof item !== "object") return false;
+    const row = item;
+    return [
+        row.productId,
+        row.sku,
+        row.slug,
+        row.name,
+        row.imageUrl,
+        row.size
+    ].every((value)=>typeof value === "string") && typeof row.priceRub === "number" && Number.isFinite(row.priceRub) && row.priceRub >= 0 && typeof row.qty === "number" && Number.isSafeInteger(row.qty) && row.qty > 0;
 }
-const calculate=([a,b,c])=>a*b+' intended items · '+a*b*c+' extra without deduplication';
-form.oninput=render;
-form.onreset=()=>requestAnimationFrame(render);
-render();
-</script></body></html> 
+function getCart() {
+    try {
+        const raw = localStorage.getItem(KEY);
+        if (!raw) return [];
+        const items = JSON.parse(raw);
+        if (!Array.isArray(items)) return [];
+        return items.filter(isCartItem);
+    } catch  {
+        return [];
+    }
+}
+function cartTotal() {
+    return getCart().reduce((s, i)=>s + i.priceRub * i.qty, 0);
+}
+function cartCount() {
+    return getCart().reduce((s, i)=>s + i.qty, 0);
+}
+
+function analyze(raw){
+ const items=raw.trim().split('\n').map((line,i)=>{
+ const fields=line.split(',').map(s=>s.trim())
+ if(fields.length!==4||!fields[0]||!fields[1])throw Error('Expected four fields on line '+(i+1))
+ const [sku,size,p,q]=fields
+ return {sku,size,priceRub:JSON.parse(p),qty:JSON.parse(q),name:sku,productId:sku,slug:sku,imageUrl:''}
+ })
+ saved=JSON.stringify(items)
+ const rows=items.map(x=>[x.sku+' / '+x.size,isCartItem(x)?x.qty+' × '+x.priceRub+' ₽':'Rejected'])
+ if(!Number.isSafeInteger(cartCount())||!Number.isFinite(cartTotal()))throw Error('Total exceeds numeric range.')
+ return [...rows,['Accepted',getCart().length+' rows · '+cartCount()+' units'],['Subtotal',cartTotal().toLocaleString('en-US')+' ₽']]
+}
+const field=document.querySelector('#raw'), second=document.querySelector('#extra')
+const form=document.querySelector('form'),out=document.querySelector('output')
+function render(){
+ out.replaceChildren()
+ try{
+ if(!field.value.trim())throw Error('Enter an example or reset the form.')
+ for(const [key,value] of analyze(field.value,second?.value)){
+ const row=document.createElement('div'),keyCell=document.createElement('strong'),valueCell=document.createElement('span')
+ keyCell.textContent=key
+ valueCell.textContent=value
+ row.append(keyCell,valueCell)
+ out.append(row)
+ }
+ }catch(err){out.textContent=err instanceof SyntaxError?'Check the numeric fields. Use JSON numbers such as 12 or 1.5.':err.message}
+}
+form.onsubmit=e=>e.preventDefault()
+form.oninput=render
+form.onreset=()=>queueMicrotask(render)
+form.querySelector('button').onclick=()=>{form.reset();(second||field).value="TEE, M, 900, 2\nTEE, M, 900, 1\nTEE, L, 900, 1";render()}
+render()
+</script></body></html>
