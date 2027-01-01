@@ -108,7 +108,8 @@ function render(){
 }
 form.onsubmit=e=>e.preventDefault()
 form.oninput=render
-form.onreset=()=>queueMicrotask(render)
+// Wait until the browser has restored every field's default value.
+form.onreset=()=>setTimeout(render,0)
 form.querySelector('button').onclick=()=>{form.reset();(second||field).value="TEE, M, 900, 2\nTEE, M, 900, 1\nTEE, L, 900, 1";render()}
 render()
 </script></body></html>
